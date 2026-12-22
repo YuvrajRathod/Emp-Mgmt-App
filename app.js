@@ -6,6 +6,17 @@ const cors = require('cors');
 const empRoutes = require("./routes/EmployeeRoutes");
 const app = express();
 
+
+const mongoose = require('mongoose');
+mongoose.connect('mongodb://127.0.0.1:27017/empDb')
+.then(()=>{
+  console.log("db is connected");
+})
+.catch((err)=>{
+  console.log('this give error',err);
+})
+
+
 // setting cors policy
 app.use(cors());
 
